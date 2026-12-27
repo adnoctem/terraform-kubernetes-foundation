@@ -14,12 +14,12 @@ The default demonstrates in-cluster step-certificates **with existing CA materia
 `step-ca` namespace and the following objects through your existing secret/configuration process before
 applying controllers; the chart does not create a new production root or import an offline root key:
 
-| Object in `step-ca` | Required content |
-| --- | --- |
-| ConfigMap `step-certificates-config` | `ca.json` configured for the mounted paths, serving DNS name, and JWK provisioner. |
-| ConfigMap `step-certificates-certs` | `root_ca.crt` and `intermediate_ca.crt`. |
-| Secret `step-certificates-secrets` | The encrypted `intermediate_ca_key` referenced by `ca.json`. |
-| Secret `step-certificates-ca-password` | `password` used to decrypt the signing key. |
+| Object in `step-ca`                    | Required content                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| ConfigMap `step-certificates-config`   | `ca.json` configured for the mounted paths, serving DNS name, and JWK provisioner. |
+| ConfigMap `step-certificates-certs`    | `root_ca.crt` and `intermediate_ca.crt`.                                           |
+| Secret `step-certificates-secrets`     | The encrypted `intermediate_ca_key` referenced by `ca.json`.                       |
+| Secret `step-certificates-ca-password` | `password` used to decrypt the signing key.                                        |
 
 The chart mounts config, certs, and secrets under `/home/step/{config,certs,secrets}`. Configure a suitable
 storage class via `ca_values` and back up signing material and the CA database. Set serving DNS names
