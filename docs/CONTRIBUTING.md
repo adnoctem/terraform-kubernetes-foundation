@@ -21,8 +21,8 @@ Mock the `helm` and `kubernetes` providers so tests run without cloud credential
 Assert observable behavior and compatibility guarantees instead of repeating implementation details.
 
 Keep the [root report](SCHEMA.md) and [configuration report](../modules/configuration/SCHEMA.md) up to date.
-Use the Formr commands in the [README][readme] to regenerate and check both reports.
-See [UPGRADING.md](UPGRADING.md) for the incomplete Registry module inventory in the root report.
+See the [upgrade guide][upgrading] for the Formr commands and the limits of Registry module analysis.
+Document resource ownership and reasons for omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Documentation style
 
@@ -120,7 +120,7 @@ Use `revert:` followed by the original header. Include `This reverts commit <SHA
 
 <!-- File references -->
 
-[readme]: ../README.md
+[upgrading]: UPGRADING.md
 
 <!-- Third-party -->
 

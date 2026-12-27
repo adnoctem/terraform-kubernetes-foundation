@@ -17,9 +17,7 @@ uninstalling a release is not a complete reset of Kubernetes CRDs or retained pe
 Never disable one Terraform state's releases merely to run the next installation stage.
 
 Formr records provider/resource schema inventory, not arbitrary chart values or runtime correctness.
-The root delegates resources to the release module; use its report for Helm attribute coverage. The
-configuration submodule report documents the Kubernetes resources it actually uses. Not every generic
-Kubernetes manifest operation is exposed: these are focused issuer and bootstrap interfaces.
+See [architecture and coverage](ARCHITECTURE.md#coverage) for the limits of the Kubernetes manifest interface.
 Regenerate both reports when upgrading providers or changing the module interfaces.
 
 ## Istio chart and image locations
