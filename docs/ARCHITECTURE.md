@@ -70,32 +70,32 @@ users never need cloud credentials or IAM-disable switches.
 Role names below are module input keys, not necessarily the chart's own field names. A populated field
 without a mapping fails validation. Unlisted roles need explicit `service_account_paths` mappings.
 
-| Component | Role | Supported fields |
-| --- | --- | --- |
-| `cilium` | `agent` | `name`, `create`, `annotations`, `pod_labels` |
-| `cilium` | `operator` | `name`, `create`, `annotations`, `pod_labels` |
-| `cilium` | `relay` | `name`, `create`, `annotations`, `pod_labels` |
-| `cilium` | `ui` | `name`, `create`, `annotations`, `pod_labels` |
-| `cert_manager` | `controller` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `cert_manager` | `webhook` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `cert_manager` | `cainjector` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `cert_manager` | `startupapicheck` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `step_certificates` | `default` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `step_issuer` | `default` | `name`, `create`, `annotations` |
-| `istio_base` | None | The chart has no mapped workload identity interface. |
-| `istiod` | `default` | `annotations`, `pod_labels` |
-| `istio_cni` | `default` | `pod_labels` |
-| `ztunnel` | `default` | `name`, `annotations`, `labels`, `pod_labels` |
-| `istio_csr` | `default` | `pod_labels` |
-| `argocd` | `controller` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `argocd` | `server` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `argocd` | `repo_server` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `argocd` | `application_set` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `argocd` | `notifications` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
-| `argocd` | `dex` | `name`, `create`, `annotations`, `pod_labels` |
-| `argocd` | `redis` | `name`, `create`, `annotations`, `pod_labels` |
-| `argocd` | `redis_secret_init` | `name`, `create`, `annotations`, `pod_labels` |
-| `argocd` | `commit_server` | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| Component           | Role                | Supported fields                                        |
+| ------------------- | ------------------- | ------------------------------------------------------- |
+| `cilium`            | `agent`             | `name`, `create`, `annotations`, `pod_labels`           |
+| `cilium`            | `operator`          | `name`, `create`, `annotations`, `pod_labels`           |
+| `cilium`            | `relay`             | `name`, `create`, `annotations`, `pod_labels`           |
+| `cilium`            | `ui`                | `name`, `create`, `annotations`, `pod_labels`           |
+| `cert_manager`      | `controller`        | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `cert_manager`      | `webhook`           | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `cert_manager`      | `cainjector`        | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `cert_manager`      | `startupapicheck`   | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `step_certificates` | `default`           | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `step_issuer`       | `default`           | `name`, `create`, `annotations`                         |
+| `istio_base`        | None                | The chart has no mapped workload identity interface.    |
+| `istiod`            | `default`           | `annotations`, `pod_labels`                             |
+| `istio_cni`         | `default`           | `pod_labels`                                            |
+| `ztunnel`           | `default`           | `name`, `annotations`, `labels`, `pod_labels`           |
+| `istio_csr`         | `default`           | `pod_labels`                                            |
+| `argocd`            | `controller`        | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `argocd`            | `server`            | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `argocd`            | `repo_server`       | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `argocd`            | `application_set`   | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `argocd`            | `notifications`     | `name`, `create`, `annotations`, `labels`, `pod_labels` |
+| `argocd`            | `dex`               | `name`, `create`, `annotations`, `pod_labels`           |
+| `argocd`            | `redis`             | `name`, `create`, `annotations`, `pod_labels`           |
+| `argocd`            | `redis_secret_init` | `name`, `create`, `annotations`, `pod_labels`           |
+| `argocd`            | `commit_server`     | `name`, `create`, `annotations`, `labels`, `pod_labels` |
 
 A mapping is a list of literal keys, such as `["controller", "serviceAccount", "annotations"]`.
 Overrides merge by component, role, and field; other mappings remain intact. Changing the chart/version

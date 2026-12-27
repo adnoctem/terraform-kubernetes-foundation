@@ -1,7 +1,7 @@
 # Upgrading
 
-This is the initial foundation implementation. Publish the release wrapper v2.0.0 to the Terraform
-Registry before initializing or publishing foundation. Its dependency is deliberately pinned so a
+Foundation uses version 2.0.0 of `registry.terraform.io/adnoctem/release/helm`.
+Verify Registry availability before updating this dependency. The version is deliberately pinned so a
 wrapper update is reviewed together with the generated release settings.
 
 Chart versions are pinned and tracked by Renovate, with one shared version for Istio's coordinated
@@ -39,8 +39,13 @@ release settings and generated integration values. Configuration-submodule inven
 
 The initial root report was generated with `--schema-file` from a Formr snapshot of Helm 3.3.0 and
 Kubernetes 3.3.0 acquired with Terraform 1.16.5. That temporary snapshot is not shipped in the module.
-After the wrapper is published, normal `formr schema . -o docs/SCHEMA.md` can acquire provider schemas
+With the wrapper installed, `formr schema . -o docs/SCHEMA.md` can acquire provider schemas
 in place, but still reports incomplete inventory until remote-source traversal is supported.
+
+Run `formr check . --report docs/SCHEMA.md` for the root. In `modules/configuration/`, run
+`formr schema . -o SCHEMA.md` and `formr check . --report SCHEMA.md`. Regenerate the README tables
+from the root with `terraform-docs -c .github/linters/.terraform-docs.yml .` and repeat with
+`modules/configuration` in place of the final `.`.
 
 ## Shared defaults and value conveniences
 
