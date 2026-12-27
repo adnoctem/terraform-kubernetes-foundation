@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/adnoctem/terraform-kubernetes-foundation/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* **module:** use the new Istio chart and image locations ([ab68d12](https://github.com/adnoctem/terraform-kubernetes-foundation/commit/ab68d12d6dcdaae93955f270a4eeb181d65469f5))
+
 ## 1.0.0 (2026-10-15)
 
 ### Features
