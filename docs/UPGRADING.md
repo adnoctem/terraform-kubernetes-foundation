@@ -22,6 +22,13 @@ configuration submodule report documents the Kubernetes resources it actually us
 Kubernetes manifest operation is exposed: these are focused issuer and bootstrap interfaces.
 Regenerate both reports when upgrading providers or changing the module interfaces.
 
+## Istio chart and image locations
+
+Istio retired its old chart host. The module now uses `https://blob.istio.io/istio-release/charts`
+and defaults to Istio 1.30.10, whose images come from `docker.io/istio`. If you override a component's
+`repository` or image hub, update that override too. Review any explicit chart version pins.
+Applying this update upgrades Istio in installations that use the module defaults.
+
 ## Current Formr limitation
 
 Formr currently reports remote module sources as errors, even if Terraform has installed them.

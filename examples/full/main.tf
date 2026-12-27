@@ -25,7 +25,7 @@ module "foundation" {
   istio = {
     mode                    = var.istio_mode
     namespace               = "istio-system"
-    chart_version           = "1.30.5"
+    chart_version           = "1.30.10"
     manage_base             = true
     cni_enabled             = true
     trust_domain            = "cluster.local"
@@ -85,32 +85,32 @@ module "foundation" {
     name          = "istio-base"
     chart         = "base"
     namespace     = "istio-system"
-    repository    = "https://istio-release.storage.googleapis.com/charts"
-    chart_version = "1.30.5"
+    repository    = "https://blob.istio.io/istio-release/charts"
+    chart_version = "1.30.10"
   })
 
   istiod = merge(local.release_options, {
     name          = "istiod"
     chart         = "istiod"
     namespace     = "istio-system"
-    repository    = "https://istio-release.storage.googleapis.com/charts"
-    chart_version = "1.30.5"
+    repository    = "https://blob.istio.io/istio-release/charts"
+    chart_version = "1.30.10"
   })
 
   istio_cni = merge(local.release_options, {
     name          = "istio-cni"
     chart         = "cni"
     namespace     = "istio-system"
-    repository    = "https://istio-release.storage.googleapis.com/charts"
-    chart_version = "1.30.5"
+    repository    = "https://blob.istio.io/istio-release/charts"
+    chart_version = "1.30.10"
   })
 
   ztunnel = merge(local.release_options, {
     name          = "ztunnel"
     chart         = "ztunnel"
     namespace     = "istio-system"
-    repository    = "https://istio-release.storage.googleapis.com/charts"
-    chart_version = "1.30.5"
+    repository    = "https://blob.istio.io/istio-release/charts"
+    chart_version = "1.30.10"
   })
 
   istio_csr = merge(local.release_options, {
