@@ -30,7 +30,7 @@ Run the full gate before every commit and run it again after a hook modifies fil
 - Ask before adding any dependency, with its version, license, transitive cost and the standard-library alternative.
 - Documents describe the project as it is. Maintainer history and decision narratives do not belong in this repository.
 - Keep the Registry README in plain Markdown. Include a self-contained Usage example and link runnable examples.
-  Generate the reference tables and provider coverage with the commands in `docs/UPGRADING.md`. Never hand-edit their output.
+  Generate the reference tables and provider coverage as described under "Development checks" in `docs/CONTRIBUTING.md`. Never hand-edit their output.
 - American English throughout.
 
 ## Readable code
@@ -70,6 +70,6 @@ A person has to be able to read and audit everything here.
 - The root holds the public module in `main.tf`, `defaults.tf`, `locals.tf`, `variables.tf`, `outputs.tf` and `versions.tf`.
 - `.github/` holds CI, linter settings, dependency updates, ownership and issue templates.
 - `docs/` holds contributor and upgrade guidance, planned work, resource ownership in `ARCHITECTURE.md` and the generated `SCHEMA.md`.
-- `modules/configuration/` manages Kubernetes resources and has a separate `SCHEMA.md`. The root report cannot trace Registry modules.
+- `modules/configuration/` manages Kubernetes resources and has a separate [schema report](../modules/configuration/docs/SCHEMA.md). The root report cannot trace Registry modules.
 - `examples/basic/` and `examples/full/` show controller settings. `examples/staged/` separates controllers, configuration and runtime.
 - `tests/setup/` supplies computed release values. `tests/render.tftest.hcl` supplies both sets of chart fixtures for CI.

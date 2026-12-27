@@ -120,23 +120,14 @@ Keep earlier components enabled when moving to the next stage. Disabling an owne
 Use separate states as shown in the staged example. There is no routine `-target` workflow or runner script.
 
 Set `istio.mode` when enabling Istio. Use `istio.manage_base = false` to consume the base release
-from the controller stage. Read the [mode migration guidance](docs/ARCHITECTURE.md#istio) before switching modes.
+from the controller stage. Upgrading to v1.0.1 also [upgrades Istio](docs/UPGRADING.md#from-v100-to-v101)
+when you use the default charts. Read the [mode migration guidance](docs/ARCHITECTURE.md#istio) before switching modes.
 
 For an external Smallstep CA, leave `enable_step_certificates` false. Configure its URL, public trust
 bundle and provisioner Secret reference in the configuration module.
 
-## Development
-
-Run `terraform init -backend=false`, `terraform validate`, `terraform test`, and `pre-commit run --all-files`.
-Native tests use mocked providers and cover both mesh modes, ordering inputs, trust, scopes, and invalid
-settings. CI also renders the charts from the actual Terraform fixture values in both modes. Rendering
-does not verify Kubernetes admission, controller readiness, certificate issuance, or traffic.
-Live acceptance remains a separate step; see [follow-up work](docs/TODO.md).
-
-The CI matrix covers Terraform 1.11.4/1.16.6 and OpenTofu 1.11.14/1.13.1.
 See [architecture and ownership](docs/ARCHITECTURE.md#coverage) and the [generated schema inventory](docs/SCHEMA.md).
-Formr cannot trace the Registry release module. The [upgrade guide](docs/UPGRADING.md#current-formr-limitation)
-explains the incomplete root report and how to generate and check both reports.
+The [Formr limitation](docs/CONTRIBUTING.md#current-formr-limitation) explains why the root inventory is incomplete.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -192,8 +183,8 @@ No resources.
 
 ## Contributing
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines, and
-[UPGRADING.md](docs/UPGRADING.md) for compatibility and acceptance checks.
+Read the [upgrade guide](docs/UPGRADING.md) before changing versions.
+See the [contribution guide](docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
 
 ## Authors
 

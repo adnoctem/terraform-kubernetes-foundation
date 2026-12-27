@@ -13,16 +13,60 @@ Install Terraform, OpenTofu, Bun, pre-commit, terraform-docs, and TFLint, then r
 The hooks format Terraform, regenerate root and submodule documentation, validate configurations,
 and check workflows, spelling, Markdown, and secrets. Shared configuration lives in `.github/linters/`.
 
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test`
-(or the equivalent `tofu` commands). Initialize and validate examples, child modules, and test helpers too.
+CI covers Terraform 1.11.4/1.16.6 and OpenTofu 1.11.14/1.13.1.
+These versions test module compatibility. Providers may use a different test matrix.
+CI discovers directories from tracked files. Stage new files before checking discovery.
+
+Run `terraform init -backend=false`, `terraform validate` and `terraform test` from the root.
+Repeat with `tofu` in place of `terraform`.
+Initialize and validate all six example configurations, `modules/configuration/` and `tests/setup/` separately.
 Use `tests/*.tftest.hcl` for native test cases and `tests/setup/main.tf` for shared setup.
 Follow the [Terraform testing tutorial][testing_tutorial].
 Mock the `helm` and `kubernetes` providers so tests run without cloud credentials or live infrastructure.
+Native tests cover both mesh modes, ordering inputs, trust, issuer scopes and invalid settings.
+When changing versions or integration values, run the native tests and the chart rendering step in
+[Testing](../.github/workflows/testing.yaml). Check CRDs and controller RBAC in both modes and issuer scopes.
+The Terraform 1.16.6 job uses Helm to render 19 releases from the sidecar and ambient fixtures.
+It checks that the account and metadata settings appear in the rendered manifests.
 Assert observable behavior and compatibility guarantees instead of repeating implementation details.
 
-Keep the [root report](SCHEMA.md) and [configuration report](../modules/configuration/SCHEMA.md) up to date.
-See the [upgrade guide][upgrading] for the Formr commands and the limits of Registry module analysis.
-Document resource ownership and reasons for omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
+### Generated documentation
+
+Regenerate the [root report](SCHEMA.md) and [configuration report](../modules/configuration/docs/SCHEMA.md)
+when providers or module interfaces change.
+Document ownership and omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
+Use the engine and provider versions recorded in each report's provenance.
+Run these commands from the repository root after initialization.
+
+```sh
+terraform-docs -c .github/linters/.terraform-docs.yml .
+terraform-docs -c .github/linters/.terraform-docs.yml modules/configuration
+formr schema modules/configuration -o modules/configuration/docs/SCHEMA.md
+formr check modules/configuration --report modules/configuration/docs/SCHEMA.md
+formr schema . -o docs/SCHEMA.md
+formr check . --report docs/SCHEMA.md
+```
+
+### Current Formr limitation
+
+Formr inventories provider resources. It cannot check arbitrary chart values or runtime behavior.
+See [architecture and coverage](ARCHITECTURE.md#coverage) for the limits of the Kubernetes manifest interface.
+
+Formr reports Registry module sources as errors even after installation. The root inventory remains incomplete
+and its default check fails. The configuration report passes independently. Do not edit the report to claim
+full coverage or vendor the release module to avoid this diagnostic. The wrapper's own report and tests cover
+its Helm interface. Foundation tests the settings and integration values it passes to that wrapper.
+
+The original root report used `--schema-file` with a temporary snapshot of Helm 3.3.0 and Kubernetes 3.3.0
+from Terraform 1.16.5. The repository excludes that snapshot. Once Terraform installs the wrapper, Formr
+can read the schemas directly, but it still cannot trace the remote source.
+
+## Live acceptance
+
+In a disposable cluster, install both mesh modes separately and check that a second plan has no changes.
+Exercise upgrades, mode migration and removal. Verify admission, controller readiness, traffic, certificate
+issuance and renewal, root trust propagation and external CA connectivity. Check that Argo CD bootstraps
+applications without taking ownership of Terraform resources. Track outstanding checks in [TODO.md](TODO.md).
 
 ## Documentation style
 
@@ -44,8 +88,6 @@ runnable; do not combine incompatible settings just to list them.
 
 Testing and Super-Linter run independently on pushes and pull requests targeting `main` or `next`.
 Both also support manual dispatch. Testing runs the full pre-commit gate and TFLint before the engine matrix.
-The upper Terraform job also uses Helm to render 19 releases from the sidecar and ambient test fixtures.
-Renovate tracks Helm repository and OCI chart versions in `variables.tf`.
 After its own checks pass on a push, it dispatches the standalone Release workflow with the tested SHA.
 Super-Linter does not gate that dispatch. Release rejects a tested SHA if the branch has advanced.
 
@@ -58,6 +100,13 @@ semantic-release uses `.releaserc` and conventional commits to publish release n
 and the changelog. Configure repository rules to allow its authorized release writes.
 The selected branch must contain a version tag. Include tests for changes to module behavior.
 Review the native tests and release notes before publishing a new version.
+Renovate tracks pinned Helm and OCI chart versions in `variables.tf`. Keep one shared version for the coordinated Istio charts.
+Before changing the pinned Helm release module, verify the version in the Registry and review the wrapper
+update together with the generated release settings.
+
+Document changes to engine and provider requirements, inputs, defaults, outputs, map keys and resource
+addresses in the [upgrade guide][upgrading]. Explain replacements and provide `moved` blocks or explicit
+migration steps when addresses change. Keep resource names and keys stable where possible.
 
 ## ℹ️ Commit Message Format
 

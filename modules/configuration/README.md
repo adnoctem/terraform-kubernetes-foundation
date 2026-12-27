@@ -65,8 +65,8 @@ Argo `spec_yaml` is the full Application spec encoded as YAML. Only explicitly r
 are managed; deletion finalizers and waiting for application fields are opt-in. Do not let Argo reconcile
 these same bootstrap objects or the Terraform-owned foundation releases.
 
-The [schema report](SCHEMA.md) records the selected Kubernetes resource interfaces. Generate with
-`formr schema modules/configuration -o modules/configuration/SCHEMA.md` from the repository root.
+The [schema report](docs/SCHEMA.md) records the selected Kubernetes resource interfaces.
+See the [development checks](../../docs/CONTRIBUTING.md#development-checks) to regenerate it.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements

@@ -7,7 +7,7 @@ manages Kubernetes objects by caller-supplied map keys. Each object's name defau
 ## Coverage
 
 This section describes what Terraform owns, and the generated [root](SCHEMA.md) and
-[configuration](../modules/configuration/SCHEMA.md) reports list the provider fields that Formr can trace.
+[configuration](../modules/configuration/docs/SCHEMA.md) reports list the provider fields that Formr can trace.
 
 ### Managed resources
 

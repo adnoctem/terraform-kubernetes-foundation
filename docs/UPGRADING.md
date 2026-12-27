@@ -1,58 +1,39 @@
-# Upgrading
+# Upgrading `terraform-kubernetes-foundation`
 
-Foundation uses version 2.0.0 of `registry.terraform.io/adnoctem/release/helm`.
-Verify Registry availability before updating this dependency. The version is deliberately pinned so a
-wrapper update is reviewed together with the generated release settings.
+This module requires Terraform or OpenTofu `>= 1.11` and `hashicorp/helm ~> 3.3`, with `hashicorp/kubernetes ~> 3.3` for the optional configuration submodule.
 
-Chart versions are pinned and tracked by Renovate, with one shared version for Istio's coordinated
-components. Review each chart's upgrade notes and supported Kubernetes versions. Helm provider
-compatibility does not establish compatibility for every chart or cluster version.
+## Before you upgrade
 
-Run native tests and chart rendering after changing versions or integration values. Check both sidecar
-and ambient modes, issuer scopes, CRDs, and controller RBAC. Run live acceptance in a disposable cluster
-before production upgrades, including trust propagation and certificate renewal.
+1. Back up the state of the root configuration that calls the module.
+2. Commit its `.terraform.lock.hcl`. A child module's lock file does not constrain the root.
+3. Change the module version in the root configuration.
+4. Run `terraform init -upgrade` or `tofu init -upgrade`.
+5. Run `terraform plan` or `tofu plan`. Review the plan and the lock file changes before applying anything.
 
-CRD upgrades/removal may require explicit upstream procedures. Preserve PKI and storage backups;
-uninstalling a release is not a complete reset of Kubernetes CRDs or retained persistent volumes.
-Never disable one Terraform state's releases merely to run the next installation stage.
+Check property names against the [documented inputs](../README.md#inputs). Terraform can silently discard
+unknown properties when converting a value to an object.
 
-Formr records provider/resource schema inventory, not arbitrary chart values or runtime correctness.
-See [architecture and coverage](ARCHITECTURE.md#coverage) for the limits of the Kubernetes manifest interface.
-Regenerate both reports when upgrading providers or changing the module interfaces.
+Review each chart's upgrade notes and supported Kubernetes versions. Helm provider compatibility alone does
+not establish chart compatibility. Back up PKI material and storage. Follow upstream procedures for custom
+resource definitions (CRDs). Uninstalling a release can leave CRDs and persistent volumes behind.
 
-## Istio chart and image locations
+Keep earlier stages enabled in their own states. Check service account replacements and IAM associations
+when renaming identities. Rehearse upgrades on a disposable cluster before production use.
+These steps have not been tested on a live cluster.
 
-Istio retired its old chart host. The module now uses `https://blob.istio.io/istio-release/charts`
-and defaults to Istio 1.30.10, whose images come from `docker.io/istio`. If you override a component's
-`repository` or image hub, update that override too. Review any explicit chart version pins.
-Applying this update upgrades Istio in installations that use the module defaults.
+## From v1.0.0 to v1.0.1
 
-## Current Formr limitation
+Istio retired its old chart host. Applying this patch upgrades Istio if you use the module defaults.
 
-Formr currently reports remote module sources as errors, even if Terraform has installed them.
-The root report therefore remains incomplete and its default policy check fails. Do not rewrite the
-report to claim full coverage or vendor the release module solely to avoid this diagnostic. Its Helm
-interface is covered by the release wrapper's own report and tests; foundation's tests exercise its
-release settings and generated integration values. Configuration-submodule inventory checks pass.
+| Setting                         | v1.0.0                                                | v1.0.1                                       |
+| ------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
+| Istio chart repository          | `https://istio-release.storage.googleapis.com/charts` | `https://blob.istio.io/istio-release/charts` |
+| `istio.chart_version`           | `1.30.5`                                              | `1.30.10`                                    |
+| Default image hub in the charts | `registry.istio.io/release`                           | `docker.io/istio`                            |
 
-The initial root report was generated with `--schema-file` from a Formr snapshot of Helm 3.3.0 and
-Kubernetes 3.3.0 acquired with Terraform 1.16.5. That temporary snapshot is not shipped in the module.
-With the wrapper installed, `formr schema . -o docs/SCHEMA.md` can acquire provider schemas
-in place, but still reports incomplete inventory until remote-source traversal is supported.
+Check `repository` and `chart_version` overrides for `istio_base`, `istiod`, `istio_cni` and `ztunnel`.
+Update any pins or image hub overrides that still use the old locations. Check each state separately
+if the controller stage owns the base release.
 
-Run `formr check . --report docs/SCHEMA.md` for the root. In `modules/configuration/`, run
-`formr schema . -o SCHEMA.md` and `formr check . --report SCHEMA.md`. Regenerate the README tables
-from the root with `terraform-docs -c .github/linters/.terraform-docs.yml .` and repeat with
-`modules/configuration` in place of the final `.`.
-
-## Shared defaults and value conveniences
-
-The existing operational defaults remain unchanged. Component nulls for fields in `release_defaults`
-now inherit the shared value; component false/zero values remain explicit overrides. `values_object`
-and mapped account settings are optional. Duplicate exact paths across `set*` collections now fail
-validation instead of relying on provider iteration order. See the README for value-layer precedence.
-
-The cert-manager identity used by step-issuer RBAC is derived from the controller's convenience inputs
-unless explicitly set in `pki`. Ztunnel convenience names also update ambient CSR trust. If an existing
-configuration changes identities through raw values, set the corresponding explicit integration fields
-as well. Review account replacement and IAM association changes before applying renamed identities.
+Expect updates to the enabled Istio releases that use these defaults. Stop if the plan removes a release
+or changes the mesh mode. A [mode migration](ARCHITECTURE.md#istio) is a separate operation.
